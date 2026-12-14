@@ -1,6 +1,6 @@
 # AI IDE — MVP
 
-Миньмально жизнеспособный продукт AI-редактора кода (Vibe Coding Sprint).
+Минимально жизнеспособный продукт AI-редактора кода (Vibe Coding Sprint).
 Работает прямо в браузере: редактор файлов, предпросмотр и встроенный AI-ассистент.
 
 ## Стек
@@ -19,4 +19,4 @@ HTML / CSS / Vanilla JS — разворачивается на Vercel за па
 - `.gitignore` — исключает `node_modules/`, `.env`, кэш IDE
 - `package.json` / `requirements.txt` — зависимости
 - `.cursorrules` / `CLAUDE.md` — правила для ИИ-разработки
-- `REFLECTION.md` —振り返 ИИ-работы (0.5–1 стр.)
+- `REFLECTION.md` —размышление о работе с ИИ (0.5–1 стр.)
