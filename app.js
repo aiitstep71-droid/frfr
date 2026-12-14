@@ -192,6 +192,39 @@ themeBtn.textContent = 'Тёмная / Светлая тема';
 themeBtn.onclick = () => document.body.classList.toggle('light');
 document.querySelector('.editor-actions').appendChild(themeBtn);
 
+/* ---------- File tree refresh ---------- */
+const refreshTree = () => {
+  renderTree();
+  const activeLi = els.tree.querySelector('.active');
+  if (activeLi) {
+    const rect = activeLi.getBoundingClientRect();
+    const containerRect = els.tree.getBoundingClientRect();
+    const top = rect.top - containerRect.top + els.tree.scrollTop;
+    activeLi.style.marginTop = `${top}px`;
+  }
+};
+document.getElementById('btn-new-file').onclick = () => {
+  const name = prompt('Имя файла (например, index.html):', 'new.html');
+  if (!name) return;
+  if (state.files[name]) { alert('Файл уже есть'); return; }
+  state.files[name] = '';
+  state.langMap[name] = name.endsWith('.html') ? 'html' : name.endsWith('.css') ? 'css' : name.endsWith('.js') ? 'javascript' : 'text';
+  state.active = name;
+  openFile(name);
+  refreshTree();
+};
+
+document.getElementById('btn-save').onclick = () => {
+  state.files[state.active] = els.editor.value;
+  renderTree();
+  const btn = document.getElementById('btn-save');
+  const old = btn.textContent;
+  btn.textContent = 'Сохранено';
+  setTimeout(() => btn.textContent = old, 900);
+};
+
+document.getElementById('btn-run').onclick = renderPreview;
+
 /* ---------- Chips ---------- */
 document.querySelectorAll('.chip').forEach(chip => {
   chip.onclick = () => {
