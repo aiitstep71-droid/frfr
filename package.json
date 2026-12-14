@@ -1,0 +1,13 @@
+{
+  "name": "ai-ide-mvp",
+  "version": "1.0.0",
+  "description": "MVP AI IDE — Vibe Coding Sprint final project",
+  "private": true,
+  "scripts": {
+    "dev": "serve .",
+    "start": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

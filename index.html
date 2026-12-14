@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI IDE — Vibe Coding MVP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar: project files -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="app-name">AI IDE</div>
+      <div class="project-name">MVP Project</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-sm" id="btn-new-file" title="Новый файл">+ Файл</button>
+      <button class="btn btn-sm" id="btn-save" title="Сохранить">Сохранить</button>
+    </div>
+    <ul class="file-tree" id="file-tree"></ul>
+    <div class="sidebar-footer">
+      <div class="hint">Откройте файл, чтобы редактировать</div>
+    </div>
+  </aside>
+
+  <!-- Main: editor + AI chat -->
+  <main class="main">
+    <div class="editor-wrap">
+      <div class="editor-header">
+        <span class="tab-name" id="tab-name">Нет файла</span>
+        <div class="editor-actions">
+          <select id="lang-select" class="lang-select">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="json">JSON</option>
+            <option value="text">Текст</option>
+          </select>
+          <button class="btn" id="btn-run">Запустить / Предпросмотр</button>
+        </div>
+      </div>
+      <div class="editor-container" id="editor-container">
+        <div class="line-numbers" id="line-numbers">1</div>
+        <textarea id="editor" spellcheck="false" wrap="off" placeholder="Начните писать код..."></textarea>
+      </div>
+    </div>
+
+    <div class="preview" id="preview"></div>
+  </main>
+
+  <!-- Right panel: AI assistant -->
+  <aside class="ai-panel">
+    <div class="ai-header">
+      <div class="ai-title">AI Ассистент</div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="chat-input">
+      <input type="text" id="ai-prompt" placeholder="Спросите ИИ (например: «добавь темную тему»)">
+      <button class="btn" id="btn-ai-send">Отправить</button>
+    </div>
+    <div class="ai-hints">
+      <div class="hint">Примеры:</div>
+      <div class="chip" data-prompt="Сделай редактор с подсветкой синтаксиса">Свой редактор кода</div>
+      <div class="chip" data-prompt="Добавь переключатель тёмной/светлой темы">Тёмная тема</div>
+      <div class="chip" data-prompt="Напиши функцию для сортировки массива">Сортировка массива</div>
+    </div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

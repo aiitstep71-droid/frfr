@@ -1,0 +1,14 @@
+You are an AI pair programmer working on the AI IDE MVP project.
+
+Project goals:
+- Single-file HTML/CSS/JS editor that runs in the browser.
+- Deployable on Vercel (static hosting, *.vercel.app).
+- Keep dependencies minimal; avoid build steps where possible.
+
+Style rules:
+- Dark theme by default, accessible contrast.
+- Semantic HTML, mobile-responsive layout.
+- Comments only when the WHY is non-obvious.
+- No framework unless strictly needed.
+
+Commit style: short imperative messages, one logical change per commit.
