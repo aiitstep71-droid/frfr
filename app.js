@@ -125,6 +125,8 @@ const aiReplies = {
   'тему': 'Добавьте в index.html кнопку переключения темы и класс .dark в CSS. Хотите, я вставлю готовый код?',
   'сортиров': 'function sort(arr) { return [...arr].sort((a, b) => a - b); }',
   'привет': 'Привет! Я ваш AI-помощник в редакторе. Спрашивайте что угодно про код.',
+  'dark': 'Включена тёмная тема — добавьте в CSS класс .dark и переключатель. Хотите, я сделаю это за вас?',
+  'light': 'Включена светлая тема — поменяйте CSS-цвета на светлые. Хотите, я добавлю пример?',
 };
 
 function aiReply(text) {
@@ -164,17 +166,17 @@ document.getElementById('btn-ai-send').onclick = async () => {
     typing.remove();
     addMsg(reply, 'ai');
 
-    // Very small heuristic: if the user asks to "add dark theme", inject a demo edit
-    if (/темн|тему|dark/i.test(text)) {
+    if (/темн|тему|dark|light/i.test(text)) {
       const html = state.files['index.html'];
       const updated = html.replace('</style>', `
   .dark { background: #0b0c10; color: #e8eaed; }
-  .dark .card { background: #161820; border-color: #2d303b; }
-  .dark p { color: #94a0b2; }
+  .light { background: #f5f7fa; color: #111827; }
+  .dark .card, .light .card { background: transparent; border: none; }
+  .dark p, .light p { color: var(--muted); }
 </style>
 <script>
   const btn = document.querySelector('button');
-  btn.onclick = () => { document.body.classList.toggle('dark'); };
+  btn.onclick = () => { document.body.classList.toggle('light'); };
 </script>`);
       applyAIEdit(updated);
     }
