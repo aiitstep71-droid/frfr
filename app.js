@@ -185,6 +185,13 @@ els.prompt.addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('btn-ai-send').click();
 });
 
+/* ---------- Dark theme toggle ---------- */
+const themeBtn = document.createElement('button');
+themeBtn.className = 'btn';
+themeBtn.textContent = 'Тёмная / Светлая тема';
+themeBtn.onclick = () => document.body.classList.toggle('light');
+document.querySelector('.editor-actions').appendChild(themeBtn);
+
 /* ---------- Chips ---------- */
 document.querySelectorAll('.chip').forEach(chip => {
   chip.onclick = () => {

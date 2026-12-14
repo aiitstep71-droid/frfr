@@ -15,6 +15,48 @@
   --ok: #4ade80;
 }
 
+body.light {
+  --bg: #f5f7fa;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --surface: #f1f3f5;
+  --border: #d9dde5;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --ai-bg: #f9fafb;
+  --chip: #f1f3f5;
+}
+
+body.light .sidebar { background: var(--sidebar); border-color: var(--border); }
+body.light .panel, body.light .editor-header, body.light .chat-input { background: var(--panel); border-color: var(--border); }
+body.light .editor-container { background: var(--surface); }
+body.light .editor-header { background: var(--panel); }
+body.light .sidebar-header { border-color: var(--border); }
+body.light .toolbar { border-color: var(--border); }
+body.light .sidebar-footer { border-color: var(--border); background: var(--panel); }
+body.light .file-tree li { background: transparent; color: var(--muted); }
+body.light .file-tree li:hover { background: var(--surface); color: var(--text); }
+body.light .file-tree li.active { background: #e5e7eb; color: var(--text); border-left-color: var(--accent); }
+body.light .line-numbers { background: var(--surface); border-color: var(--border); color: var(--muted); }
+body.light #editor { color: var(--text); }
+body.light .preview { background: #fff; color: var(--text); border-color: var(--border); }
+body.light .ai-panel { background: var(--ai-bg); border-color: var(--border); }
+body.light .ai-header { background: var(--panel); border-color: var(--border); }
+body.light .chat { background: transparent; }
+body.light .msg.ai .bubble { background: var(--surface); border-color: var(--border); color: var(--text); }
+body.light .msg.user .bubble { background: #dbeafe; border-color: var(--border); color: var(--text); }
+body.light .chat-input { background: var(--panel); border-color: var(--border); }
+body.light .chat-input input { background: #fff; border-color: var(--border); color: var(--text); }
+body.light .chat-input input:focus { border-color: var(--accent); }
+body.light .ai-hints { border-color: var(--border); background: var(--panel); }
+body.light .chip { background: var(--chip); border-color: var(--border); color: var(--text); }
+body.light .chip:hover { border-color: var(--accent); }
+body.light .sidebar-footer { color: var(--muted); }
+body.light .hint { color: var(--muted); }
+
+
 html, body { height: 100%; }
 body {
   background: var(--bg);
