@@ -200,6 +200,45 @@ document.querySelectorAll('.chip').forEach(chip => {
   };
 });
 
+/* ---------- AI auto-reply enhancements ---------- */
+const aiReplies = {
+  'тему': 'Добавьте в index.html кнопку переключения темы и класс .dark в CSS. Хотите, я вставлю готовый код?',
+  'сортиров': 'function sort(arr) { return [...arr].sort((a, b) => a - b); }',
+  'привет': 'Привет! Я ваш AI-помощник в редакторе. Спрашивайте что угодно про код.',
+  'dark': 'Включена тёмная тема — добавьте в CSS класс .dark и переключатель. Хотите, я сделаю это за вас?',
+  'light': 'Включена светлая тема — поменяйте CSS-цвета на светлые. Хотите, я добавлю пример?',
+};
+
+document.getElementById('btn-ai-send').onclick = async () => {
+  const text = els.prompt.value.trim();
+  if (!text) return;
+  els.prompt.value = '';
+  addMsg(text, 'user');
+  const typing = addMsg('Думаю...', 'ai');
+  typing.querySelector('.bubble').textContent = '…';
+  setTimeout(async () => {
+    const reply = aiReply(text);
+    typing.remove();
+    addMsg(reply, 'ai');
+
+    // Enhanced AI response handling
+    if (/темн|тему|dark|light/i.test(text)) {
+      const html = state.files['index.html'];
+      const updated = html.replace('</style>', `
+  .dark { background: #0b0c10; color: #e8eaed; }
+  .light { background: #f5f7fa; color: #111827; }
+  .dark .card, .light .card { background: transparent; border: none; }
+  .dark p, .light p { color: var(--muted); }
+</style>
+<script>
+  const btn = document.querySelector('button');
+  btn.onclick = () => { document.body.classList.toggle('light'); };
+</script>`);
+      applyAIEdit(updated);
+    }
+  }, 700);
+};
+
 /* ---------- Boot ---------- */
 renderTree();
 openFile('index.html');
