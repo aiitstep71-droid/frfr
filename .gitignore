@@ -7,3 +7,10 @@ build/
 *.tmp
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+.iop/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
