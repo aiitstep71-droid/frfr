@@ -4,63 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI IDE — Vibe Coding MVP</title>
-<style>
-  :root {
-    --bg: #0b0c10;
-    --sidebar: #15171f;
-    --panel: #1c1e26;
-    --surface: #22242e;
-    --border: #2d303b;
-    --text: #e8eaed;
-    --muted: #94a0b2;
-    --accent: #5b8ff9;
-    --accent-hover: #4d7be0;
-    --ai-bg: #161820;
-    --chip: #242630;
-    --ok: #4ade80;
-  }
-
-  body.light {
-    --bg: #f5f7fa;
-    --sidebar: #ffffff;
-    --panel: #ffffff;
-    --surface: #f1f3f5;
-    --border: #d9dde5;
-    --text: #111827;
-    --muted: #6b7280;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --ai-bg: #f9fafb;
-    --chip: #f1f3f5;
-  }
-
-  body.light .sidebar { background: var(--sidebar); border-color: var(--border); }
-  body.light .panel, body.light .editor-header, body.light .chat-input { background: var(--panel); border-color: var(--border); }
-  body.light .editor-container { background: var(--surface); }
-  body.light .editor-header { background: var(--panel); }
-  body.light .sidebar-header { border-color: var(--border); }
-  body.light .toolbar { border-color: var(--border); }
-  body.light .sidebar-footer { border-color: var(--border); background: var(--panel); }
-  body.light .file-tree li { background: transparent; color: var(--muted); }
-  body.light .file-tree li:hover { background: var(--surface); color: var(--text); }
-  body.light .file-tree li.active { background: #e5e7eb; color: var(--text); border-left-color: var(--accent); }
-  body.light .line-numbers { background: var(--surface); border-color: var(--border); color: var(--muted); }
-  body.light #editor { color: var(--text); }
-  body.light .preview { background: #fff; color: var(--text); border-color: var(--border); }
-  body.light .ai-panel { background: var(--ai-bg); border-color: var(--border); }
-  body.light .ai-header { background: var(--panel); border-color: var(--border); }
-  body.light .chat { background: transparent; }
-  body.light .msg.ai .bubble { background: var(--surface); border-color: var(--border); color: var(--text); }
-  body.light .msg.user .bubble { background: #dbeafe; border-color: var(--border); color: var(--text); }
-  body.light .chat-input { background: var(--panel); border-color: var(--border); }
-  body.light .chat-input input { background: #fff; border-color: var(--border); color: var(--text); }
-  body.light .chat-input input:focus { border-color: var(--accent); }
-  body.light .ai-hints { border-color: var(--border); background: var(--panel); }
-  body.light .chip { background: var(--chip); border-color: var(--border); color: var(--text); }
-  body.light .chip:hover { border-color: var(--accent); }
-  body.light .sidebar-footer { color: var(--muted); }
-  body.light .hint { color: var(--muted); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="shell">
@@ -71,8 +15,8 @@
       <div class="project-name">MVP Project</div>
     </div>
     <div class="toolbar">
-      <button class="btn btn-sm" id="btn-new-file" title="Новый файл">+ Файл</button>
-      <button class="btn btn-sm" id="btn-save" title="Сохранить">Сохранить</button>
+      <button class="btn btn-sm" id="btn-new-file" type="button" title="Новый файл">+ Файл</button>
+      <button class="btn btn-sm" id="btn-save" type="button" title="Сохранить">Сохранить</button>
     </div>
     <ul class="file-tree" id="file-tree"></ul>
     <div class="sidebar-footer">
@@ -94,11 +38,11 @@
             <option value="json">JSON</option>
             <option value="text">Текст</option>
           </select>
-          <button class="btn" id="btn-run">Запустить / Предпросмотр</button>
+          <button class="btn" id="btn-run" type="button">Запустить / Предпросмотр</button>
+          <button class="btn" id="btn-delete-file" type="button">Удалить файл</button>
         </div>
       </div>
       <div class="editor-container" id="editor-container">
-        <div class="line-numbers" id="line-numbers">1</div>
         <textarea id="editor" spellcheck="false" wrap="off" placeholder="Начните писать код..."></textarea>
       </div>
     </div>
@@ -111,16 +55,21 @@
     <div class="ai-header">
       <div class="ai-title">AI Ассистент</div>
     </div>
-    <div class="chat" id="chat"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
     <div class="chat-input">
-      <input type="text" id="ai-prompt" placeholder="Спросите ИИ (например: «добавь темную тему»)">
-      <button class="btn" id="btn-ai-send">Отправить</button>
+      <label class="sr-only" for="ai-prompt">Сообщение для AI-помощника</label>
+      <input type="text" id="ai-prompt" maxlength="500" placeholder="Спросите ИИ о готовом шаблоне">
+      <button class="btn" id="btn-ai-send" type="button">Отправить</button>
     </div>
     <div class="ai-hints">
       <div class="hint">Примеры:</div>
-      <div class="chip" data-prompt="Сделай редактор с подсветкой синтаксиса">Свой редактор кода</div>
-      <div class="chip" data-prompt="Добавь переключатель тёмной/светлой темы">Тёмная тема</div>
-      <div class="chip" data-prompt="Напиши функцию для сортировки массива">Сортировка массива</div>
+      <button class="chip" type="button" data-prompt="Сделай HTML-карточку и лендинг">Карточка / лендинг</button>
+      <button class="chip" type="button" data-prompt="Сделай интерактивный счётчик кликов">Счётчик кликов</button>
+      <button class="chip" type="button" data-prompt="Сделай мини-редактор с подсветкой синтаксиса">Мини-редактор</button>
+      <button class="chip" type="button" data-prompt="Сделай интерактивный счётчик">Счётчик</button>
+      <button class="chip" type="button" data-prompt="Создай форму с валидацией email">Форма с валидацией</button>
+      <button class="chip" type="button" data-prompt="Сделай список задач">Список задач</button>
+      <button class="chip" type="button" data-prompt="Добавь интерактивные вкладки">Вкладки</button>
     </div>
   </aside>
 </div>
